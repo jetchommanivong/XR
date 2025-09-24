@@ -304,7 +304,15 @@ MonoBehaviour:
   resetHmdPoseOnRelease: 1
   resetHmdPoseByMiddleMouseButton: 1
   activateKeys: 3201000031010000
+  activateKeyBindings:
+  - <Keyboard>/leftCtrl
+  - <Keyboard>/rightCtrl
+  - <Keyboard>/f1
   pitchKeys: 3401000033010000
+  pitchKeyBindings:
+  - <Keyboard>/leftAlt
+  - <Keyboard>/rightAlt
+  - <Keyboard>/f2
 --- !u!114 &70356428
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -524,13 +532,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 220459242}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.5, y: -0.5, z: 0.5, w: 0.5}
+  m_LocalRotation: {x: 0.54167527, y: -0.54167527, z: -0.45451945, w: -0.45451945}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.001, y: 0.08, z: 0.01}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1373663893}
-  m_LocalEulerAnglesHint: {x: 90, y: 0, z: 90}
+  m_LocalEulerAnglesHint: {x: 260, y: 0, z: 90}
 --- !u!23 &220459245
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -2086,7 +2094,15 @@ MonoBehaviour:
   resetHmdPoseOnRelease: 1
   resetHmdPoseByMiddleMouseButton: 1
   activateKeys: 3201000031010000
+  activateKeyBindings:
+  - <Keyboard>/leftCtrl
+  - <Keyboard>/rightCtrl
+  - <Keyboard>/f1
   pitchKeys: 3401000033010000
+  pitchKeyBindings:
+  - <Keyboard>/leftAlt
+  - <Keyboard>/rightAlt
+  - <Keyboard>/f2
 --- !u!114 &727499172
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2309,6 +2325,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 220559830}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &817367090 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4806469973219204796, guid: 0a7d2469f24041c4284c66706f84c45e, type: 3}
+  m_PrefabInstance: {fileID: 467544547}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &834971958
 GameObject:
   m_ObjectHideFlags: 0
@@ -2460,7 +2481,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15fd188e814a609429814524dd1d40f2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  floatingWindow: {fileID: 648189067}
 --- !u!114 &888148384
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3132,8 +3152,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fcd80411a2142bf4d971765ba4bdec94, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  normalDial: {fileID: 2100000, guid: be98a7556ecbfd246adb4fa521d89929, type: 2}
-  glowDial: {fileID: 2100000, guid: 56b7c72990d365a4690a6d6cea6e6cd5, type: 2}
 --- !u!135 &1107503403
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -3416,7 +3434,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cba5bde0750c804d987b346ab23ccbc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  snapTarget: {fileID: 0}
+  leftArmTarget: {fileID: 0}
+  grabbable: {fileID: 0}
+  onlyRightHand: 1
 --- !u!65 &1123965801
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -3564,13 +3584,7 @@ PrefabInstance:
       addedObject: {fileID: 1288312048}
     - targetCorrespondingSourceObject: {fileID: 1000010238534840, guid: 33e9ffaf8096cbd4e8391ba26da1d450, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1288312047}
-    - targetCorrespondingSourceObject: {fileID: 1000010238534840, guid: 33e9ffaf8096cbd4e8391ba26da1d450, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1288312049}
-    - targetCorrespondingSourceObject: {fileID: 1000010238534840, guid: 33e9ffaf8096cbd4e8391ba26da1d450, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1288312054}
+      addedObject: {fileID: 1288312058}
   m_SourcePrefab: {fileID: 100100000, guid: 33e9ffaf8096cbd4e8391ba26da1d450, type: 3}
 --- !u!1 &1288312038 stripped
 GameObject:
@@ -3652,18 +3666,6 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!114 &1288312047
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1288312038}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bc615c6129788ef458939e8a6fbc93c7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &1288312048
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3687,7 +3689,7 @@ MonoBehaviour:
   _releaseDistance: 0
   _resetGrabOnGrabsUpdated: 1
   _physicsGrabbable: {fileID: 0}
---- !u!114 &1288312049
+--- !u!114 &1288312058
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -3696,23 +3698,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 1288312038}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f49c86c48afe720469f71574dce8a52b, type: 3}
+  m_Script: {fileID: 11500000, guid: 6f217c9deddf96c43988f85ecd6f016a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  snapSpeed: 10
---- !u!114 &1288312054
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1288312038}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c23b9630826a21745b39dc189656541a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  rightHand: {fileID: 817367090}
   snapTarget: {fileID: 220459243}
+  positionOffset: {x: 0, y: 0, z: 0}
+  rotationOffset: {x: 0, y: 0, z: 0}
 --- !u!1 &1373663892
 GameObject:
   m_ObjectHideFlags: 0
